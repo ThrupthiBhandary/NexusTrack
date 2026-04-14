@@ -1,0 +1,168 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap');
+
+:root {
+  --bg-deep: #090b14;
+  --glass-bg: rgba(20, 25, 40, 0.6);
+  --glass-border: rgba(255, 255, 255, 0.08);
+  --neon-cyan: #00f0ff;
+  --neon-purple: #b026ff;
+  --text-bright: #ffffff;
+  --text-muted: #8a96a8;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Inter', sans-serif;
+}
+
+body {
+  background-color: var(--bg-deep);
+  color: var(--text-bright);
+  min-height: 100vh;
+  /* A subtle radial gradient for that premium dark mode feel */
+  background-image: radial-gradient(circle at top right, rgba(176, 38, 255, 0.15), transparent 40%),
+                    radial-gradient(circle at bottom left, rgba(0, 240, 255, 0.1), transparent 40%);
+  background-attachment: fixed;
+}
+
+/* 💎 The Glassmorphism Card Style */
+.glass-card {
+  background: var(--glass-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--glass-border);
+  border-radius: 16px;
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+}
+
+/* ✨ The Catchy Gradient Button */
+.btn-neon {
+  background: linear-gradient(45deg, var(--neon-cyan), var(--neon-purple));
+  border: none;
+  border-radius: 8px;
+  color: white;
+  font-weight: 600;
+  padding: 12px 24px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.btn-neon:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0 20px rgba(0, 240, 255, 0.4);
+}
+
+/* Form Inputs */
+.input-dark {
+  width: 100%;
+  background: rgba(0, 0, 0, 0.3);
+  border: 1px solid var(--glass-border);
+  border-radius: 8px;
+  padding: 12px 16px;
+  color: white;
+  margin-top: 8px;
+  margin-bottom: 20px;
+  outline: none;
+  transition: border 0.3s ease;
+}
+
+.input-dark:focus {
+  border-color: var(--neon-cyan);
+  box-shadow: 0 0 10px rgba(0, 240, 255, 0.1);
+}
+
+/* Glowing Node Pulse */
+@keyframes pulse-glow {
+  0% { box-shadow: 0 0 10px rgba(0, 240, 255, 0.4); }
+  50% { box-shadow: 0 0 25px rgba(0, 240, 255, 0.7); }
+  100% { box-shadow: 0 0 10px rgba(0, 240, 255, 0.4); }
+}
+
+.neural-node-premium {
+  background: rgba(10, 15, 30, 0.8);
+  border: 2px solid var(--neon-cyan);
+  transition: all 0.3s ease;
+  animation: pulse-glow 3s infinite;
+}
+
+.neural-node-premium:hover {
+  transform: scale(1.1) translateY(-5px);
+  border-color: var(--neon-purple);
+  box-shadow: 0 0 30px rgba(176, 38, 255, 0.6);
+}
+
+/* Curved Path Connector */
+.path-line {
+  height: 3px;
+  min-width: 60px;
+  background: linear-gradient(90deg, var(--neon-cyan), var(--neon-purple), var(--neon-cyan));
+  background-size: 200% auto;
+  animation: shimmer 4s linear infinite;
+  opacity: 0.6;
+}
+
+@keyframes shimmer {
+  to { background-position: 200% center; }
+}
+@keyframes float {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-15px); }
+  100% { transform: translateY(0px); }
+}
+
+.floating-icon {
+  animation: float 4s ease-in-out infinite;
+}
+
+/* Drifting Nodes Animation */
+@keyframes drift {
+  0% { transform: translateY(100vh) translateX(0) scale(1); opacity: 0; }
+  10% { opacity: 0.8; }
+  90% { opacity: 0.8; }
+  100% { transform: translateY(-10vh) translateX(50px) scale(0.5); opacity: 0; }
+}
+
+.data-node {
+  position: absolute;
+  border-radius: 50%;
+  background: var(--neon-cyan);
+  box-shadow: 0 0 10px var(--neon-cyan);
+  animation: drift linear infinite;
+  z-index: -1;
+}
+
+/* Different sizes, speeds, and colors */
+.node-1 { width: 4px; height: 4px; left: 10%; animation-duration: 12s; animation-delay: 0s; }
+.node-2 { width: 6px; height: 6px; left: 30%; animation-duration: 18s; animation-delay: 2s; background: var(--neon-purple); box-shadow: 0 0 10px var(--neon-purple); }
+.node-3 { width: 3px; height: 3px; left: 60%; animation-duration: 15s; animation-delay: 5s; }
+.node-4 { width: 7px; height: 7px; left: 85%; animation-duration: 20s; animation-delay: 1s; background: var(--neon-purple); box-shadow: 0 0 10px var(--neon-purple); }
+.node-5 { width: 5px; height: 5px; left: 45%; animation-duration: 14s; animation-delay: 7s; }
+
+@keyframes cyber-pulse {
+  0% { box-shadow: 0 0 0 0 rgba(176, 38, 255, 0.6); }
+  70% { box-shadow: 0 0 0 15px rgba(176, 38, 255, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(176, 38, 255, 0); }
+}
+
+.btn-pulse {
+  animation: cyber-pulse 2s infinite;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(40px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-up {
+  opacity: 0;
+  animation: fadeUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Stagger the animations so they load one by one */
+.delay-1 { animation-delay: 0.2s; }
+.delay-2 { animation-delay: 0.4s; }
+.delay-3 { animation-delay: 0.6s; }
